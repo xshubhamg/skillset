@@ -1,10 +1,11 @@
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import {
   ArrowFatUpIcon,
   ArrowUpRightIcon,
   BookmarkIcon,
   ChatIcon,
-} from "@phosphor-icons/react/dist/ssr";
+  CheckIcon,
+  CopyIcon,
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -36,18 +37,14 @@ const SkillCard = ({
       await navigator.clipboard.writeText(installCommand);
       setCopied(true);
     } catch {
-      setCopied(false);
+      console.error("Failed to copy install command:", error);
+      // TODO: Show user-facing error toast or message
     }
   };
 
   return (
     <article className="skill-card">
-      <Link
-        to="/skills"
-        tabIndex={-1}
-        aria-label={`Open ${title}`}
-        className="overlay"
-      />
+      <Link to="/skills" aria-label={`Open ${title}`} className="overlay" />
 
       <div className="chrome">
         <div className="chrome-bar">
@@ -66,7 +63,7 @@ const SkillCard = ({
             <img src="/logo512.png" alt="author avatar" className="avatar" />
             <div className="author-copy">
               <p>Shubham</p>
-              <p>{new Date(createdAt as string).toLocaleDateString()}</p>
+              <p>{createdAt ? new Date(createdAt).toLocaleDateString() : ""}</p>
             </div>
           </div>
           <p className="category">{category}</p>

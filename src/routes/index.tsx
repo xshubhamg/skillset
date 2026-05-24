@@ -1,7 +1,7 @@
-import SkillCard from "#/components/SkillCard";
-import { dummySkills } from "#/lib/dummy-skills";
 import { TerminalIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import SkillCard from "#/components/SkillCard";
+import { dummySkills } from "#/lib/dummy-skills";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -14,7 +14,10 @@ function Home() {
             The Registry for <br />
             <span className="text-gradient">Agentic Intelligence</span>
           </h1>
-          <p></p>
+          <p>
+            Discover, share, and deploy skills for AI agents and automation
+            tools.
+          </p>
         </div>
         <div className="actions">
           <Link to="/skills" className="btn-primary">
@@ -38,11 +41,17 @@ function Home() {
         </div>
 
         <div>
-          <div className="skills-grid">
-            {dummySkills.map((skill) => (
-              <SkillCard key={skill.id} {...skill} />
-            ))}
-          </div>
+          {dummySkills.length === 0 ? (
+            <div className="empty-state">
+              <p>No skills found. Be the first to publish one!</p>
+            </div>
+          ) : (
+            <div className="skills-grid">
+              {dummySkills.map((skill) => (
+                <SkillCard key={skill.id} {...skill} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>
