@@ -53,41 +53,42 @@ npm run check
 ## Setting up Clerk
 
 1. Sign up at [clerk.com](https://clerk.com) and create an application
-2. Copy the **Publishable Key** from the Clerk dashboard
+2. Copy the **Publishable Key** and **Secret Key** from the Clerk dashboard
 3. Set it in your `.env.local`:
    ```bash
-   VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+   CLERK_PUBLISHABLE_KEY=pk_test_...
+   CLERK_SECRET_KEY=sk_test_...
    ```
-4. Visit the demo route at `/demo/clerk` once `npm run dev` is running
+4. Start the app with `npm run dev`
 
 ### What's wired up
 
+- **`clerkMiddleware()`** in `src/start.ts` makes auth state available during TanStack Start requests
 - **`<ClerkProvider>`** at the app root (`src/integrations/clerk/provider.tsx`) handles auth context for the whole tree
-- **`<SignInButton>` / `<UserButton>`** in the header swap based on auth state
-- **`/demo/clerk`** shows Clerk's prebuilt sign-in UI and a signed-in greeting
+- **`<SignInButton>` / `<SignUpButton>` / `<UserButton>`** in the header swap based on auth state
 
 ### Protecting a route
 
-Wrap any component in `<SignedIn>` / `<SignedOut>`:
+Wrap any component in Clerk's `<Show>` control:
 
 ```tsx
-import { SignedIn, SignedOut, RedirectToSignIn } from '@clerk/clerk-react'
+import { RedirectToSignIn, Show } from '@clerk/tanstack-react-start'
 
 function ProtectedPage() {
   return (
     <>
-      <SignedIn>
+      <Show when="signed-in">
         <YourPageContent />
-      </SignedIn>
-      <SignedOut>
+      </Show>
+      <Show when="signed-out">
         <RedirectToSignIn />
-      </SignedOut>
+      </Show>
     </>
   )
 }
 ```
 
-For server-side checks (route loaders, server functions), see the Clerk docs on [`auth()`](https://clerk.com/docs/references/backend/auth).
+For server-side checks (route loaders, server functions), use `auth()` from `@clerk/tanstack-react-start/server`.
 
 ### Production checklist
 

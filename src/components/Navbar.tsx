@@ -1,22 +1,23 @@
 import { Link } from "@tanstack/react-router";
-import { SignInIcon } from "@phosphor-icons/react";
+import HeaderUser from "#/integrations/clerk/header-user";
 
 const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="brand">
-        <div className="mark">
-          <div className="glyph" />
+        <div className="mark" aria-hidden="true">
+          <div className="glyph">
+            <span className="node node-primary" />
+            <span className="node node-secondary" />
+            <span className="node node-tertiary" />
+          </div>
         </div>
         <Link to="/">
           <span>Skillset</span>
         </Link>
       </div>
       <div className="actions">
-        <Link to="/sign-in" className="btn-primary">
-          <SignInIcon size={24} />
-          Sign in
-        </Link>
+        <HeaderUser />
       </div>
     </nav>
   );
