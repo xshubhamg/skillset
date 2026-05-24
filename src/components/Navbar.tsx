@@ -1,5 +1,6 @@
+import { Show, UserButton } from "@clerk/tanstack-react-start";
+import { SignInIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@tanstack/react-router";
-import HeaderUser from "#/integrations/clerk/header-user";
 
 const Navbar = () => {
   return (
@@ -17,7 +18,16 @@ const Navbar = () => {
         </Link>
       </div>
       <div className="actions">
-        <HeaderUser />
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
+
+        <Show when="signed-out">
+          <Link to="/sign-in/$" className="btn-primary">
+            <SignInIcon size={16} />
+            Sign In
+          </Link>
+        </Show>
       </div>
     </nav>
   );
